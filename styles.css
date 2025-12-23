@@ -334,3 +334,36 @@
   
   .footer{ padding-bottom:28px; }
   
+  .copy{
+    cursor: pointer;
+    position: relative;
+    border-bottom: 1px dashed transparent;
+  }
+  
+  .copy:hover{
+    border-bottom-color: var(--link);
+  }
+  
+  /* tooltip */
+  .copy::after{
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 0;
+    bottom: 130%;
+    background: rgba(15,23,42,.90);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(4px);
+    transition: opacity .2s ease, transform .2s ease;
+    white-space: nowrap;
+  }
+  
+  .copy.show-tooltip::after{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  

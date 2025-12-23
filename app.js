@@ -354,6 +354,31 @@ applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
 document.querySelector(".theme-btn")?.addEventListener("click", toggleTheme);
 
+(function initCopy(){
+    const getLang = () => localStorage.getItem("cv_lang") || "uk";
+  
+    document.querySelectorAll("a.copy").forEach(a => {
+      a.addEventListener("click", async (e) => {
+        // Клік копіює. Якщо хочеш щоб mailto/tel відкривалось — натискай Ctrl+Click
+        if (e.ctrlKey || e.metaKey) return;
+  
+        e.preventDefault();
+  
+        const value = a.dataset.copy || a.textContent.trim();
+        try{
+          await navigator.clipboard.writeText(value);
+  
+          a.dataset.tooltip = getLang() === "en" ? "Copied" : "Скопійовано";
+          a.classList.add("show-tooltip");
+          setTimeout(() => a.classList.remove("show-tooltip"), 1200);
+        }catch(err){
+          console.warn("Copy failed:", err);
+        }
+      });
+    });
+  })();
+  
+
 
   
   
